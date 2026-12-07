@@ -267,7 +267,17 @@ def install_ha_stubs() -> None:
         OFF = "off"
 
     class ClimateEntity(Entity):
-        pass
+        @property
+        def temperature_unit(self) -> Any:
+            return getattr(self, "native_temperature_unit", None)
+
+        @property
+        def current_temperature(self) -> Any:
+            return getattr(self, "native_current_temperature", None)
+
+        @property
+        def target_temperature(self) -> Any:
+            return getattr(self, "native_target_temperature", None)
 
     ha_climate.ClimateEntity = ClimateEntity
     ha_climate_const.PRESET_COMFORT = "comfort"
@@ -333,7 +343,17 @@ def install_ha_stubs() -> None:
         ON_OFF = 4
 
     class WaterHeaterEntity(Entity):
-        pass
+        @property
+        def temperature_unit(self) -> Any:
+            return getattr(self, "native_temperature_unit", None)
+
+        @property
+        def current_temperature(self) -> Any:
+            return getattr(self, "native_current_temperature", None)
+
+        @property
+        def target_temperature(self) -> Any:
+            return getattr(self, "native_target_temperature", None)
 
     ha_wh.WaterHeaterEntity = WaterHeaterEntity
     ha_wh.WaterHeaterEntityFeature = WaterHeaterEntityFeature

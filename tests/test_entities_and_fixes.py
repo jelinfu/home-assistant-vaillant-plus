@@ -96,6 +96,9 @@ async def test_gateway_climate_compat_and_sentinel_filtering() -> None:
         await climate.async_added_to_hass()
 
         assert climate.unique_id == "gw-123_climate"
+        assert climate.native_target_temperature == 50.0
+        assert climate.native_current_temperature == 47.5
+        assert climate.native_temperature_unit == "°C"
         assert climate.target_temperature == 50.0
         assert climate.current_temperature == 47.5
         assert climate.min_temp == 30.0
@@ -148,6 +151,8 @@ async def test_water_heater_dynamic_switch_and_no_setpoint_snapback() -> None:
         await wh.async_added_to_hass()
 
         assert wh.unique_id == "gw-123_water_heater"
+        assert wh.native_current_temperature == 42.0
+        assert wh.native_temperature_unit == "°C"
         assert wh.current_temperature == 42.0  # Tank 127.5 sentinel falls back to Flow_temperature
 
         # Turning off writes DHW_switch (matching what gateway actually reported)
@@ -158,6 +163,7 @@ async def test_water_heater_dynamic_switch_and_no_setpoint_snapback() -> None:
         # Setting temperature writes DHW_setpoint AND mirrors Current_DHW_Setpoint to prevent snap-back
         await wh.async_set_temperature(temperature=48.0)
         assert sent[-1] == {"DHW_setpoint": 48.0}
+        assert wh.native_target_temperature == 48.0
         assert wh.target_temperature == 48.0
     finally:
         await client.close()
@@ -195,6 +201,8 @@ async def test_semantic_burn_status_and_diagnostic_availability_beyond_grace() -
         assert status_text.native_value == "防频繁启停锁 (S.8)"
         assert status_text.extra_state_attributes == {"code": 8}
         assert anti_lock.is_on is True
+        assert anti_lock._attr_name is None
+        assert ch_burn._attr_name is None
         assert ch_burn.is_on is False
         assert cloud_conn.is_on is True
         assert flow_sensor.available is True

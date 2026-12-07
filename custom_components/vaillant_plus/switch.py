@@ -68,6 +68,7 @@ class VaillantSwitchEntity(VaillantEntity, SwitchEntity):
     ) -> None:
         super().__init__(client)
         self.entity_description = description
+        self._attr_entity_registry_enabled_default = description.entity_registry_enabled_default
 
     @property
     def unique_id(self) -> str:

@@ -108,11 +108,11 @@ class VaillantClimate(VaillantEntity, ClimateEntity):
         return BASE_FEATURES
 
     @property
-    def temperature_unit(self) -> str:
+    def native_temperature_unit(self) -> str:
         return UnitOfTemperature.CELSIUS
 
     @property
-    def current_temperature(self) -> float | None:
+    def native_current_temperature(self) -> float | None:
         for attr in self._temperature_attrs:
             value = valid_temperature(self.get_device_attr(attr))
             if value is not None:
@@ -120,7 +120,7 @@ class VaillantClimate(VaillantEntity, ClimateEntity):
         return None
 
     @property
-    def target_temperature(self) -> float | None:
+    def native_target_temperature(self) -> float | None:
         return valid_temperature(self.get_device_attr(self._setpoint_attr))
 
     @property
@@ -141,8 +141,8 @@ class VaillantClimate(VaillantEntity, ClimateEntity):
         if self._heating_enabled_value() in (0, False):
             return HVACAction.OFF
 
-        current = self.current_temperature
-        target = self.target_temperature
+        current = self.native_current_temperature
+        target = self.native_target_temperature
         if current is not None and target is not None and current < target:
             return HVACAction.HEATING
 

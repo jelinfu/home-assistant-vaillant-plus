@@ -120,24 +120,21 @@ BINARY_SENSOR_DESCRIPTIONS = (
     ),
 )
 
-_BURN_DERIVED_SPECS: tuple[tuple[str, str, BinarySensorDeviceClass, EntityCategory | None, Callable[[int], bool]], ...] = (
+_BURN_DERIVED_SPECS: tuple[tuple[str, BinarySensorDeviceClass, EntityCategory | None, Callable[[int], bool]], ...] = (
     (
         "ch_burning",
-        "Central heating burning",
         BinarySensorDeviceClass.RUNNING,
         None,
         lambda code: code == 4,
     ),
     (
         "dhw_burning",
-        "Domestic hot water burning",
         BinarySensorDeviceClass.RUNNING,
         None,
         lambda code: code in (14, 24),
     ),
     (
         "anti_cycling_lock",
-        "Anti-cycling lock (S.8)",
         BinarySensorDeviceClass.PROBLEM,
         EntityCategory.DIAGNOSTIC,
         lambda code: code == 8,
@@ -167,13 +164,12 @@ async def async_setup_entry(
                 added_entities.append(description.key)
 
         if "burn_status" in device_attrs:
-            for key, name, device_class, category, predicate in _BURN_DERIVED_SPECS:
+            for key, device_class, category, predicate in _BURN_DERIVED_SPECS:
                 if key not in added_entities:
                     new_entities.append(
                         VaillantBurnDerivedBinarySensor(
                             client,
                             key=key,
-                            name=name,
                             device_class=device_class,
                             entity_category=category,
                             predicate=predicate,
@@ -240,14 +236,12 @@ class VaillantBurnDerivedBinarySensor(VaillantEntity, BinarySensorEntity):
         client: VaillantClient,
         *,
         key: str,
-        name: str,
         device_class: BinarySensorDeviceClass,
         entity_category: EntityCategory | None,
         predicate: Callable[[int], bool],
     ) -> None:
         super().__init__(client)
         self._key = key
-        self._attr_name = name
         self._attr_translation_key = key
         self._attr_device_class = device_class
         if entity_category is not None:

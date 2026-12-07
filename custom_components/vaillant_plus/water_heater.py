@@ -115,7 +115,7 @@ class VaillantWaterHeater(VaillantEntity, WaterHeaterEntity):
         return PRECISION_HALVES
 
     @property
-    def temperature_unit(self) -> str:
+    def native_temperature_unit(self) -> str:
         return UnitOfTemperature.CELSIUS
 
     @property
@@ -132,7 +132,7 @@ class VaillantWaterHeater(VaillantEntity, WaterHeaterEntity):
         return [WATER_HEATER_ON, WATER_HEATER_OFF]
 
     @property
-    def current_temperature(self) -> float | None:
+    def native_current_temperature(self) -> float | None:
         value = valid_temperature(self.get_device_attr("Tank_temperature"))
         if value is not None:
             return value
@@ -146,7 +146,7 @@ class VaillantWaterHeater(VaillantEntity, WaterHeaterEntity):
         return None
 
     @property
-    def target_temperature(self) -> float | None:
+    def native_target_temperature(self) -> float | None:
         return self._dhw_target_temperature_value()
 
     async def async_set_temperature(self, **kwargs: Any) -> None:

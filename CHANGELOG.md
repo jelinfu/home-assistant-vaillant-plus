@@ -1,5 +1,10 @@
 # Changelog
 
+## v2.1.0-local.2 (2026-12-07)
+* **消除 HA 2027.11 弃用警告**：`VaillantClimate` 与 `VaillantWaterHeater` 迁移至 `native_temperature_unit`、`native_current_temperature` 与 `native_target_temperature`。
+* **修复新增锅炉二元传感器中文显示名**：移除 `VaillantBurnDerivedBinarySensor` 中的硬编码 `_attr_name`，使 `采暖燃烧中`、`生活热水燃烧中`、`防频繁启停锁定 (S.8)` 正确使用简体中文翻译。
+* **显式声明实验性实体默认禁用属性**：在 `number.py` 与 `switch.py` 中显式传递 `_attr_entity_registry_enabled_default`。
+
 ## v2.1.0-local.1 (2026-12-07)
 基于 `daxingplay/home-assistant-vaillant-plus` (`v2.0.0`) 与 `vaillant-plus-cn-api` (`v2.2.0`) 进行本地化复刻与底层可靠性重构：
 
