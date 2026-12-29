@@ -287,6 +287,12 @@ async def test_diagnostics_redaction_and_utils() -> None:
         assert valid_temperature(255) is None
         assert valid_temperature(45.5) == 45.5
         assert describe_burn_status(4) == "采暖燃烧"
+        assert describe_burn_status(11) == "生活热水风机启动"
+        assert describe_burn_status(12) == "生活热水水泵运行"
+        assert describe_burn_status(15) == "生活热水风机/水泵后运行"
+        assert describe_burn_status(16) == "生活热水风机后吹扫"
+        assert describe_burn_status(28) == "水箱防频繁启停锁 (S.28)"
+        assert describe_burn_status(98) == "供回水温度传感器自检"
         assert describe_burn_status(99) == "状态码 S.99"
     finally:
         await client.close()

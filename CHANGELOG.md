@@ -1,5 +1,8 @@
 # Changelog
 
+## v2.1.0-local.3 (2026-12-29)
+* **补全威能锅炉 S 码中文状态映射**：在 `utils.py` 的 `BURN_STATUS_MAP` 中补齐生活热水过渡态（`S.11` 风机启动、`S.12` 水泵运行、`S.15` 风机/水泵后运行、`S.16` 风机后吹扫）、水箱加热全阶段（`S.21–S.23`、`S.25–S.28`）以及常见保护/自检态（`S.53`、`S.54`、`S.98`），消除实机偶发 `状态码 S.11 / S.12 / S.15` 未翻译显示。
+
 ## v2.1.0-local.2 (2026-12-07)
 * **消除 HA 2027.11 弃用警告**：`VaillantClimate` 与 `VaillantWaterHeater` 迁移至 `native_temperature_unit`、`native_current_temperature` 与 `native_target_temperature`。
 * **修复新增锅炉二元传感器中文显示名**：移除 `VaillantBurnDerivedBinarySensor` 中的硬编码 `_attr_name`，使 `采暖燃烧中`、`生活热水燃烧中`、`防频繁启停锁定 (S.8)` 正确使用简体中文翻译。
